@@ -3,10 +3,11 @@ package loader
 import (
 	"context"
 	"fmt"
-	"github.com/scaccomatto/docload/loader/docloaders"
 	"log/slog"
 	"os"
 	"path/filepath"
+
+	"github.com/scaccomatto/docload/loader/docloaders"
 
 	"github.com/tmc/langchaingo/documentloaders"
 	"github.com/tmc/langchaingo/schema"
@@ -21,7 +22,7 @@ const (
 	epub = ".epub"
 )
 
-func LoadFromPath(ctx context.Context, path string) ([][]schema.Document, error) {
+func LoadFromPath(ctx context.Context, path string, chunkSize int, overlap int) ([][]schema.Document, error) {
 	slog.Info(fmt.Sprintf("Loading from path: %s", path))
 	fileList := make(map[string]string)
 	err := filepath.Walk(path, func(path string, info os.FileInfo, err2 error) error {
@@ -39,8 +40,8 @@ func LoadFromPath(ctx context.Context, path string) ([][]schema.Document, error)
 	}
 
 	split := textsplitter.NewRecursiveCharacter(
-		textsplitter.WithChunkSize(300),
-		textsplitter.WithChunkOverlap(30),
+		textsplitter.WithChunkSize(chunkSize),
+		textsplitter.WithChunkOverlap(overlap),
 		textsplitter.WithSeparators([]string{":", ",", ";", ".", ""}),
 		textsplitter.WithKeepSeparator(true),
 	)

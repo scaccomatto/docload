@@ -2,13 +2,14 @@ package loader
 
 import (
 	"context"
+	"testing"
+
 	"github.com/stretchr/testify/require"
 	"github.com/tmc/langchaingo/textsplitter"
-	"testing"
 )
 
 func TestPDFTextSplit(t *testing.T) {
-	docs, err := LoadFromPath(context.Background(), "./testfiles/")
+	docs, err := LoadFromPath(context.Background(), "./testfiles/", 300, 20)
 	require.NoError(t, err)
 	require.Equal(t, 4, len(docs))
 	for _, doc := range docs {
